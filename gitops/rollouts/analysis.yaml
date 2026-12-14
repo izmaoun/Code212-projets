@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: code212-latency
+  namespace: code212-projets-recette
+spec:
+  metrics:
+    - name: minimum-requests
+      count: 1
+      failureLimit: 0
+      successCondition: len(result) == 1 && result[0] >= 100
+      failureCondition: len(result) != 1 || result[0] < 100
+      provider:
+        prometheus:
+          address: http://prometheus.code212-projets-recette.svc:9090
+          query: sum(increase(http_server_requests_seconds_count{track="candidate",uri="/probe"}[60s]))
+    - name: p95
+      count: 1
+      failureLimit: 0
+      successCondition: len(result) == 1 && result[0] <= 0.5
+      failureCondition: len(result) != 1 || !(result[0] <= 0.5)
+      provider:
+        prometheus:
+          address: http://prometheus.code212-projets-recette.svc:9090
+          query: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{track="candidate",uri="/probe"}[60s])))

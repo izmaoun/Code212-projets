@@ -19,6 +19,7 @@
     <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-failsafe-plugin</artifactId>
       <executions>
+        <execution><id>default</id><phase>none</phase></execution>
         <execution><id>postgres</id><goals><goal>integration-test</goal><goal>verify</goal></goals><configuration><includes><include>**/PostgresIT.java</include></includes><summaryFile>${project.build.directory}/failsafe-reports/postgres.xml</summaryFile></configuration></execution>
         <execution><id>consumer</id><goals><goal>integration-test</goal><goal>verify</goal></goals><configuration><includes><include>**/PactConsumerIT.java</include></includes><summaryFile>${project.build.directory}/failsafe-reports/consumer.xml</summaryFile></configuration></execution>
         <execution><id>provider</id><goals><goal>integration-test</goal><goal>verify</goal></goals><configuration><includes><include>**/PactProviderIT.java</include></includes><summaryFile>${project.build.directory}/failsafe-reports/provider.xml</summaryFile></configuration></execution>

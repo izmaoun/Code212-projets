@@ -1,4 +1,4 @@
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:17-jre-alpine
 ARG COMMIT_SHA
 LABEL org.opencontainers.image.revision=$COMMIT_SHA
 WORKDIR /app

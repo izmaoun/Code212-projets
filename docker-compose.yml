@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: code212
+      POSTGRES_USER: code212
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Définir DB_PASSWORD}
+    ports: ["127.0.0.1:55432:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "code212", "-d", "code212"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  registry:
+    image: registry:2
+    ports: ["127.0.0.1:5500:5000"]
+    volumes: ["oci:/var/lib/registry"]
+volumes:
+  oci:

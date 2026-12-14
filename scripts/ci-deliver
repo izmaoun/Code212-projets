@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+api=${API_URL%/}/api/submissions/${SUBMISSION_ID}
+export REGISTRY_SCHEME
+post() { curl -fsS -H 'Content-Type: application/json' --data-binary "${2}" "$api/$1"; }
+field() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
+case "$1" in
+  validate)
+    [[ "$SUBMISSION_ID" =~ ^[0-9]+$ ]]
+    [[ "$(curl -fsS "$api" | field commit_sha)" == "$REVISION" ]]
+    [[ "$(curl -fsS "$api" | field status)" == VERIFYING ]]
+    ;;
+  build)
+    post build "$(printf '{"commit":"%s","buildNumber":%s,"passed":%s}' "$REVISION" "$BUILD_NUMBER" "$PASSED")"
+    ;;
+  image)
+    if [[ -n ${REGISTRY_USER:-} ]]; then
+      umask 077
+      export DOCKER_CONFIG
+      DOCKER_CONFIG=$(mktemp -d)
+      trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+      printf '%s' "$REGISTRY_PASSWORD" | docker login "${IMAGE_REPOSITORY%%/*}" --username "$REGISTRY_USER" --password-stdin
+      export REGISTRY_AUTHORIZATION
+      REGISTRY_AUTHORIZATION="Basic $(printf '%s:%s' "$REGISTRY_USER" "$REGISTRY_PASSWORD" | base64 -w0)"
+    fi
+    python3 scripts/image.py publish "$IMAGE_REPOSITORY" "$REVISION" "$BUILD_NUMBER" provenance.json
+    field imageDigest < provenance.json > digest.txt
+    post provenance @provenance.json
+    ;;
+  approve)
+    digest=$(cat digest.txt)
+    # Recheck registry bytes in the previous trusted stage and pin approval to the archived digest.
+    python3 -c 'import json,sys; print(json.dumps(dict(imageDigest=sys.argv[1], approver=sys.argv[2])))' "$digest" "$APPROVER" |
+      post approval @-
+    ;;
+  recipe)
+    scripts/gitops-recipe "$IMAGE_REPOSITORY" "$(cat digest.txt)" "$GITOPS_URL" | tee recipe.json
+    post recipe @recipe.json
+    [[ "$(field analysisPassed < recipe.json)" == True && "$(field healthy < recipe.json)" == True ]]
+    ;;
+  export)
+    python3 scripts/export-events.py "$API_URL" actual-events.csv "$SUBMISSION_ID"
+    ;;
+  *) exit 2 ;;
+esac

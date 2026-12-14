@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: code212-candidate
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['code212-candidate.code212-projets-recette.svc:80']
+        labels: {track: candidate}
+  - job_name: code212-stable
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['code212-stable.code212-projets-recette.svc:80']
+        labels: {track: stable}
