@@ -3,6 +3,7 @@ pipeline {
     options { skipDefaultCheckout(); disableConcurrentBuilds(); timestamps() }
     parameters {
         string(name: 'SOURCE_REF', defaultValue: '', description: 'Référence Git, vide pour le SHA donné par le SCM multibranche')
+        string(name: 'TC_HOST', defaultValue: '', description: 'Hôte des ports Docker si Jenkins est conteneurisé')
         string(name: 'SUBMISSION_ID', defaultValue: '', description: 'Identifiant de soumission pour la livraison')
         string(name: 'API_URL', defaultValue: '', description: 'URL de l’API dans le réseau privé du laboratoire')
         string(name: 'IMAGE_REPOSITORY', defaultValue: 'localhost:5500/code212-projets')
@@ -10,9 +11,6 @@ pipeline {
         string(name: 'GITOPS_URL', defaultValue: '', description: 'URL SSH du dépôt de configuration')
         booleanParam(name: 'DELIVER', defaultValue: false, description: 'Active la livraison sur un agent configuré')
         booleanParam(name: 'REGISTRY_LOGIN', defaultValue: false)
-    }
-    environment {
-        TESTCONTAINERS_HOST_OVERRIDE = 'host.docker.internal'
     }
     stages {
         stage('Checkout et validation du SHA') {
@@ -24,6 +22,7 @@ pipeline {
                             sh 'git checkout --detach "$(git rev-parse --verify --end-of-options "$REQUESTED_REF^{commit}")"'
                         }
                     }
+                    if (params.TC_HOST) { env.TESTCONTAINERS_HOST_OVERRIDE = params.TC_HOST }
                     env.REVISION = sh(script: 'git rev-parse HEAD', returnStdout: true).trim()
                 }
                 sh 'java -version && git show -s --format="%H %cI" HEAD'
@@ -91,7 +90,7 @@ pipeline {
                 }
             }
             junit testResults: 'target/surefire-reports/TEST-*.xml,target/failsafe-reports/TEST-*.xml', allowEmptyResults: true
-            archiveArtifacts artifacts: 'maven.log,target/pacts/*.json,target/bom.json,provenance.json,digest.txt,recipe.json,actual-events.csv', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'maven.log,target/pacts/*.json,target/classes/META-INF/sbom/application.cdx.json,provenance.json,digest.txt,recipe.json,actual-events.csv', allowEmptyArchive: true
         }
     }
 }
