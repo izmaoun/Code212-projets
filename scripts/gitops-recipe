@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo=$1 digest=$2 remote=$3
+application=code212-projets
+namespace=code212-projets-recette
+script_dir=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d)
+forward=''
+cleanup() {
+  if [[ -n $forward ]]; then kill "$forward" 2>/dev/null || true; fi
+  rm -rf "$work"
+}
+trap cleanup EXIT
+git clone -q --branch recette "$remote" "$work/git" >&2
+manifest=gitops/manifests/kustomization.yaml
+python3 "$script_dir/gitops-config.py" "$work/git/$manifest" "$repo" "$digest"
+git -C "$work/git" add "$manifest"
+git -C "$work/git" -c user.name='Code 212 CI' -c user.email=ci@code212.invalid commit --allow-empty -qm "Recette $digest"
+revision=$(git -C "$work/git" rev-parse HEAD)
+git -C "$work/git" push origin HEAD:recette >&2
+
+sync() {
+  local wanted=$1 expected=$2 current running
+  for attempt in {1..45}; do
+    kubectl -n argocd annotate application "$application" argocd.argoproj.io/refresh=normal --overwrite >&2
+    current=$(kubectl -n argocd get application "$application" -o jsonpath='{.status.sync.revision}:{.status.sync.status}:{.status.health.status}')
+    if [[ "$current" == "$wanted:Synced:Healthy" ]]; then
+      running=$(kubectl -n "$namespace" get pods -l app=code212-projets -o json | python3 -c '
+import json,sys
+for pod in json.load(sys.stdin)["items"]:
+    if pod["metadata"].get("deletionTimestamp"): continue
+    for container in pod["status"].get("containerStatuses", []):
+        image = container.get("imageID", "")
+        if container["ready"] and "@" in image:
+            print(image.rsplit("@", 1)[1])
+')
+      if [[ "$running" == "$expected" ]]; then return 0; fi
+    fi
+    sleep 4
+  done
+  return 1
+}
+
+port=18091
+healthy=false analysis=false observed=null
+if sync "$revision" "$digest"; then
+  observed=$digest
+  kubectl -n "$namespace" port-forward --address 127.0.0.1 svc/code212-projets "$port:80" >&2 &
+  forward=$!
+  for attempt in {1..15}; do
+    if curl -fsS "http://127.0.0.1:$port/health" >&2; then healthy=true; break; fi
+    sleep 1
+  done
+  if [[ $healthy == true ]]; then
+    python3 "$script_dir/load.py" "http://127.0.0.1:$port" > "$work/load.json"
+    cat "$work/load.json" >&2
+    if python3 -c 'import json,sys; sys.exit(not json.load(sys.stdin)[0]["accepted"])' < "$work/load.json"; then
+      analysis=true
+    fi
+  fi
+fi
+
+if [[ $analysis == false ]]; then
+  previous=$(git -C "$work/git" show "HEAD^:$manifest" | awk '/^    digest:/ { print $2 }')
+  if [[ $previous =~ ^sha256:[0-9a-f]{64}$ && $previous != sha256:0000000000000000000000000000000000000000000000000000000000000000 ]]; then
+    git -C "$work/git" -c user.name='Code 212 CI' -c user.email=ci@code212.invalid revert --no-edit HEAD >&2
+    git -C "$work/git" push origin HEAD:recette >&2
+    if sync "$(git -C "$work/git" rev-parse HEAD)" "$previous"; then
+      if [[ -z $forward ]]; then
+        kubectl -n "$namespace" port-forward --address 127.0.0.1 svc/code212-projets "$port:80" >&2 &
+        forward=$!
+      fi
+      curl -fsS --retry 10 --retry-connrefused "http://127.0.0.1:$port/health" >&2 ||
+        echo 'Restauration : contrôle de santé en échec' >&2
+    else
+      echo 'Restauration : la révision précédente ne converge pas' >&2
+    fi
+  fi
+fi
+python3 - "$observed" "$healthy" "$analysis" "$revision" <<'PY'
+import json
+import sys
+digest, healthy, analysis, revision = sys.argv[1:]
+print(json.dumps(dict(deployedDigest=None if digest == "null" else digest,
+                      healthy=healthy == "true", analysisPassed=analysis == "true", configRevision=revision)))
+PY
