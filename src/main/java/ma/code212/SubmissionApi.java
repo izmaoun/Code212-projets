@@ -52,7 +52,7 @@ class SubmissionApi {
 
     @GetMapping("/submissions")
     List<Map<String, Object>> submissions() {
-        return repo.jdbc.queryForList("SELECT * FROM submission ORDER BY id");
+        return repo.jdbc().queryForList("SELECT * FROM submission ORDER BY id");
     }
 
     @GetMapping("/submissions/{id}")
@@ -74,7 +74,7 @@ class SubmissionApi {
         State next = Workflow.build(state(row), (String) row.get("commit_sha"), sha(body.commit()),
                 previous, body.buildNumber(), required(body.passed()));
         if (previous != null) return row;
-        repo.jdbc.update("UPDATE submission SET status = ?, build_number = ?, updated_at = clock_timestamp() WHERE id = ?",
+        repo.jdbc().update("UPDATE submission SET status = ?, build_number = ?, updated_at = clock_timestamp() WHERE id = ?",
                 next.name(), body.buildNumber(), id);
         repo.event(id, body.passed() ? "BUILD_PASSED" : "BUILD_FAILED");
         return submission(id);
@@ -92,11 +92,11 @@ class SubmissionApi {
         var timestamp = required(body.timestamp());
         if (row.get("image_digest") != null) {
             Workflow.require(digest.equals(row.get("image_digest")) && repository.equals(row.get("image_repository"))
-                    && Boolean.TRUE.equals(repo.jdbc.queryForObject(
+                    && Boolean.TRUE.equals(repo.jdbc().queryForObject(
                             "SELECT provenance_at = ? FROM submission WHERE id = ?", Boolean.class, timestamp, id)), "Provenance déjà enregistrée");
             return row;
         }
-        repo.jdbc.update("""
+        repo.jdbc().update("""
                 UPDATE submission SET image_digest = ?, image_repository = ?, provenance_at = ?,
                 updated_at = clock_timestamp() WHERE id = ?
                 """, digest, repository, timestamp, id);
@@ -109,7 +109,7 @@ class SubmissionApi {
     Map<String, Object> approval(@PathVariable long id, @RequestBody Approval body) {
         var row = repo.submission(id, true);
         var next = Workflow.approve(state(row), (String) row.get("image_digest"), digest(body.imageDigest()));
-        repo.jdbc.update("""
+        repo.jdbc().update("""
                 UPDATE submission SET status = ?, approved_digest = ?, approver = ?,
                 updated_at = clock_timestamp() WHERE id = ?
                 """, next.name(), body.imageDigest(), required(body.approver()), id);
@@ -127,7 +127,7 @@ class SubmissionApi {
         var next = Workflow.recipe(state(row), (String) row.get("approved_digest"), running, healthy, passed);
         String revision = body.configRevision() == null ? null : sha(body.configRevision());
         if (next == State.READY) required(revision);
-        repo.jdbc.update("""
+        repo.jdbc().update("""
                 UPDATE submission SET status = ?, deployed_digest = ?, healthy = ?, analysis_passed = ?,
                 config_revision = ?, updated_at = clock_timestamp() WHERE id = ?
                 """, next.name(), running, healthy, passed, revision, id);

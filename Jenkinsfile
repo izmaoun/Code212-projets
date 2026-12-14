@@ -1,6 +1,6 @@
 pipeline {
     agent any
-    options { skipDefaultCheckout(); disableConcurrentBuilds(); timestamps() }
+    options { skipDefaultCheckout(); disableConcurrentBuilds(); }
     parameters {
         string(name: 'SOURCE_REF', defaultValue: '', description: 'Référence Git, vide pour le SHA donné par le SCM multibranche')
         string(name: 'TC_HOST', defaultValue: '', description: 'Hôte des ports Docker si Jenkins est conteneurisé')

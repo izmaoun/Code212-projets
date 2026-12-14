@@ -9,10 +9,14 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Repository
 class SubmissionRepository {
-    final JdbcTemplate jdbc;
+    private final JdbcTemplate jdbc;
 
     SubmissionRepository(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
+    }
+
+    JdbcTemplate jdbc() {
+        return jdbc;
     }
 
     Map<String, Object> one(String query, Object... parameters) {
