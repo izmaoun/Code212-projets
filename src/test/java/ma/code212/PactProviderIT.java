@@ -19,7 +19,7 @@ class PactProviderIT {
     @BeforeEach void start(PactVerificationContext context) throws Exception {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/build-result", request -> {
-            var result = ("{\"commit\":\"" + PactConsumerIT.SHA + "\",\"buildNumber\":42,\"passed\":true}")
+            var result = ("{\"buildNumber\":42,\"passed\":true}")
                     .getBytes(StandardCharsets.UTF_8);
             request.getResponseHeaders().set("Content-Type", "application/json");
             request.sendResponseHeaders(200, result.length);
