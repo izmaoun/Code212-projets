@@ -43,3 +43,5 @@ CREATE TABLE product_label (
   validator text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
+
+CREATE TABL demo_invalid (id integer);
