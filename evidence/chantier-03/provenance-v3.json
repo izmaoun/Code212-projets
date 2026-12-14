@@ -1,0 +1,7 @@
+{
+  "commitSha": "d2aed8aebe5cda9ca19ce8d2a88af3bca9b2db26",
+  "buildNumber": 3,
+  "imageDigest": "sha256:43bd7a0f2d3cc5a2185913ece77852d683c9ac2f92ac4a4cb8bf502fbeb9c3c9",
+  "imageRepository": "localhost:5500/code212-projets",
+  "timestamp": "2026-12-14T15:54:25.430194+00:00"
+}

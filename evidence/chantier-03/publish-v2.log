@@ -1,0 +1,69 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 246B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-alpine
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 72B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 68B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670cf8555417b5b289fa1128f2f0a3
+#5 resolve docker.io/library/eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670cf8555417b5b289fa1128f2f0a3 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] WORKDIR /app
+#6 CACHED
+
+#7 [3/3] COPY target/code212.jar app.jar
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223 done
+#8 exporting config sha256:b06dd26e6f635f23412c4ef2d681ec27c9fbabdc53114ebd3739cc0b91db9dae
+#8 exporting config sha256:b06dd26e6f635f23412c4ef2d681ec27c9fbabdc53114ebd3739cc0b91db9dae done
+#8 naming to localhost:5500/code212-projets:0119ed9c0c4c35b2db50109dbae97b337fe3b4b4 done
+#8 unpacking to localhost:5500/code212-projets:0119ed9c0c4c35b2db50109dbae97b337fe3b4b4 0.0s done
+#8 DONE 0.1s
+The push refers to repository [localhost:5500/code212-projets]
+881fc932939e: Waiting
+7eb318847749: Waiting
+b88795063da9: Waiting
+301dd8d42df2: Waiting
+301dd8d42df2: Waiting
+881fc932939e: Waiting
+7eb318847749: Waiting
+b88795063da9: Waiting
+881fc932939e: Waiting
+7eb318847749: Waiting
+b88795063da9: Waiting
+301dd8d42df2: Waiting
+b88795063da9: Waiting
+301dd8d42df2: Waiting
+881fc932939e: Waiting
+7eb318847749: Waiting
+b88795063da9: Waiting
+301dd8d42df2: Waiting
+881fc932939e: Waiting
+7eb318847749: Waiting
+b88795063da9: Waiting
+301dd8d42df2: Waiting
+881fc932939e: Waiting
+7eb318847749: Waiting
+881fc932939e: Layer already exists
+7eb318847749: Layer already exists
+b88795063da9: Layer already exists
+202ae9033ef3: Layer already exists
+4920f5d29924: Layer already exists
+cb81489779c1: Layer already exists
+301dd8d42df2: Layer already exists
+0119ed9c0c4c35b2db50109dbae97b337fe3b4b4: digest: sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223 size: 1624
+Provenance acceptée : 0119ed9c0c4c35b2db50109dbae97b337fe3b4b4 build 2 localhost:5500/code212-projets@sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223

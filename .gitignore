@@ -4,3 +4,4 @@ target/
 !.env.example
 __pycache__/
 tmp/
+/output/*.bundle

@@ -68,16 +68,26 @@ pipeline {
                     env.APPROVER = input message: "Approuver ${env.REVISION} / ${params.IMAGE_REPOSITORY}@${digest} ?",
                         submitter: 'code212-reviewers', submitterParameter: 'APPROVER'
                 }
-                sh 'scripts/ci-deliver approve'
+                script {
+                    if (params.REGISTRY_LOGIN) {
+                        withCredentials([usernamePassword(credentialsId: 'code212-registry',
+                            usernameVariable: 'REGISTRY_USER', passwordVariable: 'REGISTRY_PASSWORD')]) {
+                            sh 'scripts/ci-deliver approve'
+                        }
+                    } else {
+                        sh 'scripts/ci-deliver approve'
+                    }
+                }
             }
         }
         stage('GitOps, recette et analyse') {
             when { expression { params.DELIVER } }
             steps {
-                sshagent(credentials: ['code212-gitops']) {
-                    withCredentials([file(credentialsId: 'code212-kubeconfig', variable: 'KUBECONFIG')]) {
-                        sh 'scripts/ci-deliver recipe'
-                    }
+                withCredentials([
+                    sshUserPrivateKey(credentialsId: 'code212-gitops', keyFileVariable: 'GITOPS_KEY'),
+                    file(credentialsId: 'code212-kubeconfig', variable: 'KUBECONFIG')
+                ]) {
+                    sh 'scripts/ci-deliver recipe'
                 }
             }
         }

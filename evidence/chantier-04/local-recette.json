@@ -1,0 +1,47 @@
+{
+  "v2": {
+    "revision": "16448be3dce6e7952f760d225442706145269104",
+    "health": {
+      "status": "UP"
+    },
+    "running": {
+      "reference": "localhost:5500/code212-projets@sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223",
+      "imageId": "sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223",
+      "repoDigests": [
+        "localhost:5500/code212-projets@sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223"
+      ],
+      "commitSha": "0119ed9c0c4c35b2db50109dbae97b337fe3b4b4"
+    }
+  },
+  "v3": {
+    "revision": "ceed8cd761a3b5d57c17da5b2e638bb8634276f1",
+    "health": {
+      "status": "UP"
+    },
+    "running": {
+      "reference": "localhost:5500/code212-projets@sha256:43bd7a0f2d3cc5a2185913ece77852d683c9ac2f92ac4a4cb8bf502fbeb9c3c9",
+      "imageId": "sha256:43bd7a0f2d3cc5a2185913ece77852d683c9ac2f92ac4a4cb8bf502fbeb9c3c9",
+      "repoDigests": [
+        "localhost:5500/code212-projets@sha256:43bd7a0f2d3cc5a2185913ece77852d683c9ac2f92ac4a4cb8bf502fbeb9c3c9"
+      ],
+      "commitSha": "d2aed8aebe5cda9ca19ce8d2a88af3bca9b2db26"
+    }
+  },
+  "rollback": {
+    "revision": "400a07350fab015cc6fa0465595bca79b0111964",
+    "health": {
+      "status": "UP"
+    },
+    "running": {
+      "reference": "localhost:5500/code212-projets@sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223",
+      "imageId": "sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223",
+      "repoDigests": [
+        "localhost:5500/code212-projets@sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223"
+      ],
+      "commitSha": "0119ed9c0c4c35b2db50109dbae97b337fe3b4b4"
+    }
+  },
+  "stableAfter": {
+    "status": "UP"
+  }
+}

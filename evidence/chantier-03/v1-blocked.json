@@ -1,0 +1,12 @@
+{
+  "approval": {
+    "httpStatus": 409,
+    "path": "/api/submissions/1/approval",
+    "details": "{\"timestamp\":\"2026-12-14T15:54:25.946+00:00\",\"status\":409,\"error\":\"Conflict\",\"path\":\"/api/submissions/1/approval\"}"
+  },
+  "label": {
+    "httpStatus": 409,
+    "path": "/api/submissions/1/label",
+    "details": "{\"timestamp\":\"2026-12-14T15:54:25.988+00:00\",\"status\":409,\"error\":\"Conflict\",\"path\":\"/api/submissions/1/label\"}"
+  }
+}

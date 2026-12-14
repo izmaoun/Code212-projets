@@ -103,11 +103,11 @@ def main(output, existing, logs):
                 result = "[INFO] BUILD SUCCESS" in log.read_text(errors="replace")
             else:
                 with log.open("w") as stream:
-                    result = subprocess.run(["scripts/mvn-java17", "clean", "verify"], cwd=work,
+                    result = subprocess.run([ROOT / "scripts/mvn-java17", "clean", "verify"], cwd=work,
                                             stdout=stream, stderr=subprocess.STDOUT).returncode == 0
             assert result == passed, f"Résultat inattendu pour {version} : {log}"
             if version in ("v1", "pact"):
-                needle = "CREATE TABL" if version == "v1" else "$.commit"
+                needle = 'syntax error at or near "TABL"' if version == "v1" else "missing the following keys: commit"
                 assert needle in log.read_text(errors="replace"), f"Échec inattendu pour {version}"
             for directory_name in ("surefire-reports", "failsafe-reports"):
                 for report in (work / "target" / directory_name).glob("TEST-*.xml"):

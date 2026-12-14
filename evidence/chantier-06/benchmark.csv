@@ -1,0 +1,4 @@
+pair,cache,elapsed_seconds,exit_code,commit_sha,command
+1,empty,395.1,0,0119ed9c0c4c35b2db50109dbae97b337fe3b4b4,mvn clean test
+1,reused,10.84,0,0119ed9c0c4c35b2db50109dbae97b337fe3b4b4,mvn clean test
+2,empty,535.14,143,0119ed9c0c4c35b2db50109dbae97b337fe3b4b4,mvn clean test

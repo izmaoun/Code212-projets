@@ -4,7 +4,7 @@ metadata:
   name: code212-projets
   namespace: argocd
 spec:
-  project: default
+  project: code212-projets
   source:
     repoURL: https://GITOPS_REPOSITORY
     targetRevision: recette

@@ -1,0 +1,5 @@
+pair,cache,elapsed_seconds,exit_code,commit_sha,command,upstream
+1,empty,29.34,0,0119ed9c0c4c35b2db50109dbae97b337fe3b4b4,mvn clean test,central-local-mirror
+1,reused,18.79,0,0119ed9c0c4c35b2db50109dbae97b337fe3b4b4,mvn clean test,central-local-mirror
+2,empty,25.96,0,0119ed9c0c4c35b2db50109dbae97b337fe3b4b4,mvn clean test,central-local-mirror
+2,reused,13.42,0,0119ed9c0c4c35b2db50109dbae97b337fe3b4b4,mvn clean test,central-local-mirror

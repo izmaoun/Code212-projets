@@ -1,0 +1,5 @@
+{
+  "httpStatus": 409,
+  "path": "/api/submissions/2/approval",
+  "details": "{\"timestamp\":\"2026-12-14T15:54:25.892+00:00\",\"status\":409,\"error\":\"Conflict\",\"path\":\"/api/submissions/2/approval\"}"
+}

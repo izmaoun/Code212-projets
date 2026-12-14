@@ -1,0 +1,188 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< ma.code212:code212-projets >---------------------
+[INFO] Building code212-projets 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ code212-projets ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ code212-projets ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ code212-projets ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ code212-projets ---
+[INFO] skip non existing resourceDirectory /tmp/code212-revisions.h3s9u/v2/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ code212-projets ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ code212-projets ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ma.code212.WorkflowTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.660 s -- in ma.code212.WorkflowTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ code212-projets ---
+[INFO] Building jar: /tmp/code212-revisions.h3s9u/v2/target/code212.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.9:repackage (repackage) @ code212-projets ---
+[INFO] Replacing main artifact /tmp/code212-revisions.h3s9u/v2/target/code212.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /tmp/code212-revisions.h3s9u/v2/target/code212.jar.original
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (default) @ code212-projets ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 57 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /tmp/code212-revisions.h3s9u/v2/target/classes/META-INF/sbom/application.cdx.json
+[WARNING] Unknown keyword meta:enum - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[WARNING] Unknown keyword deprecated - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[INFO]            attaching as code212-projets-1.0.0-cyclonedx.json
+[INFO] 
+[INFO] --- failsafe:3.5.4:integration-test (postgres) @ code212-projets ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ma.code212.PostgresIT
+16:49:50.749 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ma.code212.PostgresIT]: PostgresIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:49:51.857 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ma.code212.Code212 for test class ma.code212.PostgresIT
+16:49:52.627 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+16:49:52.636 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.9)
+
+2026-12-14T16:49:54.945+01:00  WARN 39318 --- [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/home/amine/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/home/amine/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-14T16:49:54.969+01:00  INFO 39318 --- [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 1.21.4
+2026-12-14T16:49:58.740+01:00  INFO 39318 --- [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with Environment variables, system properties and defaults. Resolved dockerHost=unix:///home/amine/.docker/desktop/docker.sock
+2026-12-14T16:49:58.745+01:00  INFO 39318 --- [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-14T16:49:58.880+01:00  INFO 39318 --- [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 5921 MB
+  Labels: 
+    com.docker.desktop.address=unix:///home/amine/.docker/desktop/docker-cli.sock
+2026-12-14T16:50:09.622+01:00  INFO 39318 --- [           main] tc.testcontainers/ryuk:0.12.0            : Creating container for image: testcontainers/ryuk:0.12.0
+2026-12-14T16:50:09.857+01:00  INFO 39318 --- [           main] o.t.utility.RegistryAuthLocator          : Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+2026-12-14T16:50:10.921+01:00  INFO 39318 --- [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 is starting: 8b7b8772ea7c006e668e61ca8ef160f1bedeba106eea726f9f5e970173e86a61
+2026-12-14T16:50:14.595+01:00  INFO 39318 --- [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 started in PT4.972169602S
+2026-12-14T16:50:14.661+01:00  INFO 39318 --- [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-14T16:50:14.662+01:00  INFO 39318 --- [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-14T16:50:14.666+01:00  INFO 39318 --- [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-14T16:50:14.671+01:00  INFO 39318 --- [           main] tc.postgres:16-alpine                    : Creating container for image: postgres:16-alpine
+2026-12-14T16:50:16.032+01:00  INFO 39318 --- [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine is starting: 7620ff348258053bf6af3eb86c86ad759aaf118837d3b45bc5efc60b0f826f3e
+2026-12-14T16:50:24.872+01:00  INFO 39318 --- [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine started in PT10.20129573S
+2026-12-14T16:50:24.874+01:00  INFO 39318 --- [           main] tc.postgres:16-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:44335/test?loggerLevel=OFF)
+2026-12-14T16:50:24.971+01:00  INFO 39318 --- [           main] ma.code212.PostgresIT                    : Starting PostgresIT using Java 17.0.20.1 with PID 39318 (started by amine in /tmp/code212-revisions.h3s9u/v2)
+2026-12-14T16:50:24.974+01:00  INFO 39318 --- [           main] ma.code212.PostgresIT                    : No active profile set, falling back to 1 default profile: "default"
+2026-12-14T16:50:33.475+01:00  INFO 39318 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-14T16:50:34.841+01:00  INFO 39318 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1ab9c735
+2026-12-14T16:50:34.848+01:00  INFO 39318 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-14T16:50:35.080+01:00  INFO 39318 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:44335/test?loggerLevel=OFF (PostgreSQL 16.15)
+2026-12-14T16:50:35.454+01:00  INFO 39318 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-14T16:50:35.475+01:00  INFO 39318 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.147s)
+2026-12-14T16:50:35.760+01:00  INFO 39318 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-14T16:50:36.319+01:00  INFO 39318 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-14T16:50:36.479+01:00  INFO 39318 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - workflow"
+2026-12-14T16:50:37.067+01:00  INFO 39318 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.351s)
+2026-12-14T16:50:40.370+01:00  INFO 39318 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-14T16:50:40.371+01:00  INFO 39318 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-14T16:50:40.395+01:00  INFO 39318 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-14T16:50:40.440+01:00  INFO 39318 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 67 ms
+2026-12-14T16:50:40.705+01:00  INFO 39318 --- [           main] ma.code212.PostgresIT                    : Started PostgresIT in 47.854 seconds (process running for 55.055)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-14T16:50:43.160+01:00  INFO 39318 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.047s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 59.13 s -- in ma.code212.PostgresIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.5.4:integration-test (consumer) @ code212-projets ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ma.code212.PactConsumerIT
+16:51:03.053 [Thread-2] WARN au.com.dius.pact.core.support.Metrics -- 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+16:51:03.321 [main] INFO au.com.dius.pact.consumer.junit5.PactConsumerTestExt$Companion -- Writing pacts out to default directory
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.58 s -- in ma.code212.PactConsumerIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.5.4:integration-test (provider) @ code212-projets ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ma.code212.PactProviderIT
+
+Verifying a pact between code212 and jenkins-result
+  [Using File target/pacts/code212-jenkins-result.json]
+  un résultat du build
+16:51:16.145 [Thread-3] WARN au.com.dius.pact.core.support.Metrics -- 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+16:51:18.153 [main] WARN au.com.dius.pact.provider.DefaultTestResultAccumulator -- Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.626 s -- in ma.code212.PactProviderIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.5.4:verify (postgres) @ code212-projets ---
+[INFO] 
+[INFO] --- failsafe:3.5.4:verify (consumer) @ code212-projets ---
+[INFO] 
+[INFO] --- failsafe:3.5.4:verify (provider) @ code212-projets ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:42 min
+[INFO] Finished at: 2026-12-14T16:51:19+01:00
+[INFO] ------------------------------------------------------------------------

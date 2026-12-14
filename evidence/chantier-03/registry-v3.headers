@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Content-Length: 1624
+Content-Type: application/vnd.oci.image.manifest.v1+json
+Docker-Content-Digest: sha256:43bd7a0f2d3cc5a2185913ece77852d683c9ac2f92ac4a4cb8bf502fbeb9c3c9
+Docker-Distribution-Api-Version: registry/2.0
+Etag: "sha256:43bd7a0f2d3cc5a2185913ece77852d683c9ac2f92ac4a4cb8bf502fbeb9c3c9"
+X-Content-Type-Options: nosniff
+Date: Mon, 14 Dec 2026 16:08:25 GMT
+

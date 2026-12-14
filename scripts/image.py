@@ -59,7 +59,7 @@ def main():
             if head != args.commit or subprocess.check_output(["git", "status", "--porcelain", "-uno"]).strip():
                 raise ValueError("Le checkout suivi doit être propre et correspondre au SHA demandé")
             tagged = f"{args.repository}:{head}"
-            subprocess.run(["docker", "build", "--build-arg", f"COMMIT_SHA={head}", "-t", tagged, "."], check=True)
+            subprocess.run(["docker", "build", "--provenance=false", "--build-arg", f"COMMIT_SHA={head}", "-t", tagged, "."], check=True)
             subprocess.run(["docker", "push", tagged], check=True)
             digest = manifest(args.repository, head)
             claim = dict(commitSha=head, buildNumber=args.build, imageDigest=digest,

@@ -1,0 +1,10 @@
+diff --git a/gitops/manifests/kustomization.yaml b/gitops/manifests/kustomization.yaml
+index ead3075..65e5000 100644
+--- a/gitops/manifests/kustomization.yaml
++++ b/gitops/manifests/kustomization.yaml
+@@ -7,4 +7,4 @@ resources:
+ images:
+   - name: code212-app
+     newName: localhost:5500/code212-projets
+-    digest: sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223
++    digest: sha256:43bd7a0f2d3cc5a2185913ece77852d683c9ac2f92ac4a4cb8bf502fbeb9c3c9

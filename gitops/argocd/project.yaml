@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: code212-projets
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://GITOPS_REPOSITORY
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: code212-projets-recette
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace

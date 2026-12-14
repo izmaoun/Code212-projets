@@ -4,4 +4,25 @@ if [[ -z ${DOCKER_HOST:-} && -S "$HOME/.docker/desktop/docker.sock" ]]; then
   export DOCKER_HOST="unix://$HOME/.docker/desktop/docker.sock"
   export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
 fi
-exec mvn -B "$@"
+if [[ -z ${JAVA_HOME:-} && -x /usr/lib/jvm/java-17-openjdk-amd64/bin/java ]]; then
+  export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+fi
+if command -v mvn >/dev/null; then
+  exec mvn -B "$@"
+fi
+version=3.9.9
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/code212-projets"
+maven="$cache/apache-maven-$version/bin/mvn"
+if [[ ! -x "$maven" ]]; then
+  mkdir -p "$cache"
+  scratch=$(mktemp -d "$cache/.install.XXXXXX")
+  trap 'rm -rf "$scratch"' EXIT
+  file="apache-maven-$version-bin.tar.gz"
+  release="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$version/$file"
+  curl -fsSL "$release" -o "$scratch/$file"
+  checksum=$(curl -fsSL "$release.sha512")
+  printf '%s  %s\n' "$checksum" "$scratch/$file" | sha512sum -c -
+  tar xzf "$scratch/$file" -C "$scratch"
+  mv -T "$scratch/apache-maven-$version" "$cache/apache-maven-$version" || [[ -x "$maven" ]]
+fi
+"$maven" -B "$@"

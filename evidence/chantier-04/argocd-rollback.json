@@ -1,0 +1,16 @@
+{
+  "revision": "400a07350fab015cc6fa0465595bca79b0111964",
+  "sync": "Synced",
+  "argoHealth": "Healthy",
+  "pods": [
+    {
+      "pod": "code212-projets-75445d55b5-g6nj2",
+      "image": "sha256:b06dd26e6f635f23412c4ef2d681ec27c9fbabdc53114ebd3739cc0b91db9dae",
+      "imageId": "172.19.0.4:5000/code212-projets@sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223"
+    }
+  ],
+  "serviceHealth": {
+    "status": "UP"
+  },
+  "expectedDigest": "sha256:36a7c11e31f49abfa709c03b8dabc55d379eae3a4cc462c3ed253450df10a223"
+}

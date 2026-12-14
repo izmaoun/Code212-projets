@@ -1,0 +1,11 @@
+[
+  {
+    "url": "http://localhost:18084",
+    "requests": 10,
+    "successful": 10,
+    "seconds": 3.379,
+    "p95_ms": 736.69,
+    "max_ms": 500,
+    "accepted": false
+  }
+]

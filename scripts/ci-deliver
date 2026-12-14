@@ -3,6 +3,13 @@ set -euo pipefail
 api=${API_URL%/}/api/submissions/${SUBMISSION_ID}
 export REGISTRY_SCHEME
 post() { curl -fsS -H 'Content-Type: application/json' --data-binary "${2}" "$api/$1"; }
+registry_auth() {
+  if [[ -n ${REGISTRY_USER:-} ]]; then
+    export REGISTRY_AUTHORIZATION
+    REGISTRY_AUTHORIZATION="Basic $(printf '%s:%s' "$REGISTRY_USER" "$REGISTRY_PASSWORD" | base64 -w0)"
+  fi
+}
+registry_auth
 field() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
 case "$1" in
   validate)
@@ -20,8 +27,6 @@ case "$1" in
       DOCKER_CONFIG=$(mktemp -d)
       trap 'rm -rf "$DOCKER_CONFIG"' EXIT
       printf '%s' "$REGISTRY_PASSWORD" | docker login "${IMAGE_REPOSITORY%%/*}" --username "$REGISTRY_USER" --password-stdin
-      export REGISTRY_AUTHORIZATION
-      REGISTRY_AUTHORIZATION="Basic $(printf '%s:%s' "$REGISTRY_USER" "$REGISTRY_PASSWORD" | base64 -w0)"
     fi
     python3 scripts/image.py publish "$IMAGE_REPOSITORY" "$REVISION" "$BUILD_NUMBER" provenance.json
     field imageDigest < provenance.json > digest.txt
@@ -29,11 +34,12 @@ case "$1" in
     ;;
   approve)
     digest=$(cat digest.txt)
-    # Recheck registry bytes in the previous trusted stage and pin approval to the archived digest.
+    python3 scripts/image.py verify "$IMAGE_REPOSITORY" "$REVISION" "$BUILD_NUMBER" provenance.json --digest "$digest"
     python3 -c 'import json,sys; print(json.dumps(dict(imageDigest=sys.argv[1], approver=sys.argv[2])))' "$digest" "$APPROVER" |
       post approval @-
     ;;
   recipe)
+    export GIT_SSH_COMMAND="ssh -i \"$GITOPS_KEY\" -o IdentitiesOnly=yes"
     scripts/gitops-recipe "$IMAGE_REPOSITORY" "$(cat digest.txt)" "$GITOPS_URL" | tee recipe.json
     post recipe @recipe.json
     [[ "$(field analysisPassed < recipe.json)" == True && "$(field healthy < recipe.json)" == True ]]

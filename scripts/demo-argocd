@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# Run on the existing Docker Desktop kind lab, after demo-local.py.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+git_host=${1:?chemin de config.git exposé par un serveur Git HTTP local}
+git_url=${2:?URL de config.git depuis argocd-repo-server}
+registry=${3:?adresse du registre sur le réseau kind}
+node=${4:-code212-control-plane}
+ns=code212-projets-recette
+evidence="$root/evidence/chantier-04"
+work=$(mktemp -d)
+forward=''
+cleanup() {
+  if [[ -n $forward ]]; then kill "$forward" 2>/dev/null || true; fi
+  rm -rf "$work"
+}
+trap cleanup EXIT
+git clone -qb recette "$evidence/recette.bundle" "$work/config"
+stable=$(git -C "$work/config" rev-parse HEAD~2)
+candidate=$(git -C "$work/config" rev-parse HEAD~1)
+rollback=$(git -C "$work/config" rev-parse HEAD)
+mkdir -p "$evidence"
+kubectl create namespace "$ns" --dry-run=client -o yaml | kubectl apply -f -
+docker_db_ip=$(docker inspect code212-projets-postgres-1 --format '{{(index .NetworkSettings.Networks "kind").IPAddress}}')
+: "${DB_PASSWORD:?Exporter DB_PASSWORD}"
+umask 077
+printf 'DB_USER=code212\nDB_URL=jdbc:postgresql://%s:5432/code212\nDB_PASSWORD=%s\n' "$docker_db_ip" "$DB_PASSWORD" > "$work/database.env"
+kubectl -n "$ns" create secret generic code212-db --from-env-file="$work/database.env" --dry-run=client -o yaml |
+  kubectl apply --server-side -f -
+for version in v2 v3; do
+  digest=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["imageDigest"])'     "$root/evidence/chantier-03/provenance-$version.json")
+  docker exec "$node" ctr --namespace k8s.io images pull --plain-http "$registry/code212-projets@$digest"
+  docker exec "$node" ctr --namespace k8s.io images tag --force     "$registry/code212-projets@$digest" "localhost:5500/code212-projets@$digest"
+done
+
+push() {
+  git -C "$work/config" push "$git_host" "$1:refs/heads/recette"
+  git -C "$git_host" update-server-info
+}
+push "$stable"
+sed "s@https://GITOPS_REPOSITORY@$git_url@" "$root/gitops/argocd/project.yaml" | kubectl apply -f -
+sed "s@https://GITOPS_REPOSITORY@$git_url@" "$root/gitops/argocd/application.yaml" | kubectl apply -f -
+for name in v2 v3 rollback; do
+  case "$name" in
+    v2) revision=$stable ;;
+    v3) revision=$candidate ;;
+    rollback) revision=$rollback ;;
+  esac
+  push "$revision"
+  expected=$(git -C "$work/config" show "$revision:gitops/manifests/kustomization.yaml" | awk '/^    digest:/ {print $2}')
+  result=''
+  for attempt in {1..45}; do
+    kubectl -n argocd annotate application code212-projets argocd.argoproj.io/refresh=normal --overwrite >/dev/null
+    result=$(kubectl -n argocd get application code212-projets       -o jsonpath='{.status.sync.revision}:{.status.sync.status}:{.status.health.status}')
+    if [[ $result == "$revision:Synced:Healthy" ]]; then break; fi
+    sleep 4
+  done
+  if [[ $result != "$revision:Synced:Healthy" ]]; then
+    kubectl -n argocd get application code212-projets -o yaml
+    kubectl -n "$ns" get pods -o wide
+    exit 1
+  fi
+  kubectl -n "$ns" get pods -l app=code212-projets -o json > "$work/pods.json"
+  evidence_file="$evidence/argocd-$name.json"
+  kubectl -n "$ns" port-forward --address 127.0.0.1 svc/code212-projets 18092:80 > "$work/forward.log" 2>&1 &
+  forward=$!
+  curl -fSs --retry 10 --retry-connrefused http://127.0.0.1:18092/health > "$work/health.json"
+  python3 - "$work" "$revision" "$expected" > "$evidence_file" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+work, revision, expected = sys.argv[1:]
+pods = json.loads((Path(work) / "pods.json").read_text())["items"]
+health = json.loads((Path(work) / "health.json").read_text())
+records = [dict(pod=p["metadata"]["name"], image=c["image"], imageId=c["imageID"])
+           for p in pods if not p["metadata"].get("deletionTimestamp")
+           for c in p["status"].get("containerStatuses", []) if c["ready"]]
+assert len(records) == 1 and records[0]["imageId"].endswith("@" + expected), records
+assert health["status"] == "UP", health
+print(json.dumps(dict(revision=revision, sync="Synced", argoHealth="Healthy", pods=records,
+                      serviceHealth=health, expectedDigest=expected), indent=2))
+PY
+  kill "$forward"
+  wait "$forward" || true
+  forward=''
+  cat "$evidence_file"
+done

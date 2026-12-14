@@ -1,0 +1,20 @@
+[
+  {
+    "url": "http://127.0.0.1:18081",
+    "requests": 100,
+    "successful": 100,
+    "seconds": 14.859,
+    "p95_ms": 15.09,
+    "max_ms": 500,
+    "accepted": true
+  },
+  {
+    "url": "http://127.0.0.1:18083",
+    "requests": 100,
+    "successful": 100,
+    "seconds": 15.509,
+    "p95_ms": 661.82,
+    "max_ms": 500,
+    "accepted": false
+  }
+]

@@ -14,7 +14,7 @@ def export(base, output, ids=()):
 
     selected = [fetch(f"/{id}") for id in ids] if ids else fetch("")
     with open(output, "w", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(COLUMNS)
         for revision in selected:
             for event in fetch(f"/{revision['id']}/history"):

@@ -66,10 +66,12 @@ if [[ $analysis == false ]]; then
     git -C "$work/git" -c user.name='Code 212 CI' -c user.email=ci@code212.invalid revert --no-edit HEAD >&2
     git -C "$work/git" push origin HEAD:recette >&2
     if sync "$(git -C "$work/git" rev-parse HEAD)" "$previous"; then
-      if [[ -z $forward ]]; then
-        kubectl -n "$namespace" port-forward --address 127.0.0.1 svc/code212-projets "$port:80" >&2 &
-        forward=$!
+      if [[ -n $forward ]]; then
+        kill "$forward" 2>/dev/null || true
+        wait "$forward" 2>/dev/null || true
       fi
+      kubectl -n "$namespace" port-forward --address 127.0.0.1 svc/code212-projets "$port:80" >&2 &
+      forward=$!
       curl -fsS --retry 10 --retry-connrefused "http://127.0.0.1:$port/health" >&2 ||
         echo 'Restauration : contrôle de santé en échec' >&2
     else
